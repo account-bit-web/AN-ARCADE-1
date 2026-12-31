@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AN ARCADE — Neo-Brutalist Pop & Retro-Manga Zine</title>
+
+  <!-- Google Fonts: Bungee, Archivo Black, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Bungee', 'Archivo Black', 'sans-serif'],
+            headline: ['Archivo Black', 'sans-serif'],
+            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =================================================================
+       1. DESIGN TOKENS — Japanese Neo-Brutalist Pop & Street Zine
+       ================================================================= */
+    :root {
+      --bg: #F5FF3B;          /* Acid Yellow */
+      --panel: #FFFDF5;       /* Crisp Comic Off-White */
+      --ink: #0A0A0A;         /* Stark Ink Black */
+      --accent-1: #FF2A85;    /* Hot Magenta */
+      --accent-2: #1E40FF;    /* Electric Cobalt */
+      --accent-3: #00F0FF;    /* Signal Cyan */
+      --dot-color: rgba(10, 10, 10, 0.14);
+      --shadow-hard: 6px 6px 0px #0A0A0A;
+      --shadow-hard-lg: 10px 10px 0px #0A0A0A;
+      --shadow-hard-sm: 4px 4px 0px #0A0A0A;
+    }
+
+    html[data-palette="manga"] {
+      --bg: #F7F1E3;          /* Warm Manga Paper Cream */
+      --panel: #FFFFFF;       /* Pure Ink White */
+      --ink: #0A0A0A;         /* Sumi Black */
+      --accent-1: #FF1E2D;    /* Crimson Red */
+      --accent-2: #111111;    /* Solid Ink */
+      --accent-3: #FFD600;    /* Screentone Gold */
+      --dot-color: rgba(10, 10, 10, 0.18);
+    }
+
+    html[data-palette="soda"] {
+      --bg: #7CFFB2;          /* Pop Mint */
+      --panel: #FFF8F0;       /* Cream Soda */
+      --ink: #110B1C;         /* Deep Plum Ink */
+      --accent-1: #FF5D73;    /* Coral Fizz */
+      --accent-2: #7B2CBF;    /* Grape Purple */
+      --accent-3: #FFE156;    /* Lemon Pop */
+      --dot-color: rgba(17, 11, 28, 0.14);
+      --shadow-hard: 6px 6px 0px #110B1C;
+      --shadow-hard-lg: 10px 10px 0px #110B1C;
+      --shadow-hard-sm: 4px 4px 0px #110B1C;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      /* Halftone Ben-Day Dot Background Texture */
+      background-image: radial-gradient(var(--dot-color) 1.7px, transparent 1.7px);
+      background-size: 16px 16px;
+      transition: background-color 0.25s ease;
+    }
+
+    /* Brutalist Card & Shadow Utilities */
+    .zine-card {
+      background-color: var(--panel);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .zine-card-lg {
+      background-color: var(--panel);
+      border: 4px solid var(--ink);
+      box-shadow: var(--shadow-hard-lg);
+    }
+
+    .zine-btn {
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-hard-sm);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .zine-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+    .zine-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* Chunky Outlined Display Typography */
+    .text-stroke-heavy {
+      -webkit-text-stroke: 3px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 6px 6px 0px var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      .text-stroke-heavy {
+        -webkit-text-stroke: 2px var(--ink);
+        text-shadow: 4px 4px 0px var(--ink);
+      }
+    }
+
+    /* Diagonal Scrolling Hazard-Tape Marquee Ribbons */
+    .hazard-ribbon {
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid var(--ink);
+      border-bottom: 4px solid var(--ink);
+      white-space: nowrap;
+      width: 115%;
+      margin-left: -7.5%;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      padding: 0.55rem 0;
+      will-change: transform;
+      animation: marqueeScroll 18s linear infinite;
+    }
+    .marquee-track.rev {
+      animation: marqueeScrollRev 22s linear infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeScrollRev {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Sticker Slam Elastic Bounce & Micro Screen Shake */
+    @keyframes stickerSlam {
+      0%   { transform: translate(-50%, -50%) scale(2.4) rotate(var(--rot)); opacity: 0.4; }
+      55%  { transform: translate(-50%, -50%) scale(0.86) rotate(var(--rot)); opacity: 1; }
+      78%  { transform: translate(-50%, -50%) scale(1.12) rotate(var(--rot)); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(var(--rot)); }
+    }
+
+    .slammed-sticker {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      animation: stickerSlam 0.36s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+      will-change: transform;
+    }
+
+    @keyframes boardShake {
+      0%   { transform: translate(0, 0); }
+      20%  { transform: translate(-5px, 4px); }
+      40%  { transform: translate(5px, -3px); }
+      60%  { transform: translate(-3px, -4px); }
+      80%  { transform: translate(4px, 3px); }
+      100% { transform: translate(0, 0); }
+    }
+    .shake-now {
+      animation: boardShake 0.24s ease-in-out;
+    }
+
+    /* 3D Trading Card Flip Deck */
+    .card-scene {
+      perspective: 1100px;
+      height: 360px;
+      cursor: pointer;
+    }
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.62s cubic-bezier(0.22, 1.25, 0.36, 1);
+      will-change: transform;
+    }
+    .card-scene.is-flipped .card-flipper {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 4px solid var(--ink);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Holographic Diagonal Sheen Glare */
+    .holo-sheen {
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.55) 45%,
+        rgba(0, 240, 255, 0.35) 50%,
+        rgba(255, 42, 133, 0.35) 55%,
+        transparent 65%
+      );
+      transform: translateX(-60%) rotate(15deg);
+      animation: holoSweep 4.5s ease-in-out infinite;
+    }
+    @keyframes holoSweep {
+      0%, 100% { transform: translateX(-65%) rotate(15deg); }
+      50% { transform: translateX(65%) rotate(15deg); }
+    }
+
+    /* Beat Pad Active Highlight */
+    .pad-cell {
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.08s ease, background-color 0.1s ease;
+      cursor: pointer;
+    }
+    .pad-cell.active {
+      background-color: var(--accent-1);
+      color: #FFFDF5;
+    }
+    .pad-cell.row-1.active { background-color: var(--accent-2); }
+    .pad-cell.row-2.active { background-color: var(--accent-3); color: var(--ink); }
+    .pad-cell.row-3.active { background-color: var(--bg); color: var(--ink); }
+    .pad-cell.is-now {
+      transform: scale(1.12) translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+      outline: 3px solid var(--ink);
+      z-index: 5;
+    }
+
+    /* Slot Machine Reel Window */
+    .reel-window {
+      height: 84px;
+      overflow: hidden;
+      border: 4px solid var(--ink);
+      background: var(--panel);
+      box-shadow: inset 0 6px 0 rgba(0,0,0,0.08), var(--shadow-hard-sm);
+    }
+    .reel-strip {
+      transition: transform 0.9s cubic-bezier(0.18, 1.15, 0.32, 1);
+      will-change: transform;
+    }
+    .reel-item {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bouncy Scroll Reveal */
+    .pop-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    .pop-reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Top Scroll Progress Chunky Bar */
+    #zine-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 6px;
+      width: 0%;
+      z-index: 1000;
+      background: var(--accent-1);
+      border-bottom: 2px solid var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Chunky Progress Bar -->
+  <div id="zine-progress"></div>
+
+  <!-- =================================================================
+       STICKY NEO-BRUTALIST HEADER (No Download Button)
+       ================================================================= -->
+  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto zine-card px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- AN ARCADE Logo Stamp -->
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-10 h-10 bg-[var(--accent-1)] text-white border-[3px] border-[var(--ink)] flex items-center justify-center font-display text-sm -rotate-3 group-hover:rotate-6 transition-transform" style="box-shadow: 3px 3px 0px var(--ink);">
+          AN
+        </span>
+        <div class="leading-none">
+          <div class="font-display text-base sm:text-lg tracking-wide">AN ARCADE</div>
+          <div class="font-mono text-[10px] font-bold uppercase tracking-widest opacity-80">VOL. 07 // ZINE</div>
+        </div>
+      </a>
+
+      <!-- Chunky Comic Tab Navigation -->
+      <div class="hidden lg:flex items-center gap-2 font-mono text-xs font-extrabold uppercase">
+        <a href="#hero" class="zine-btn px-3 py-1.5 bg-[var(--panel)]">01 Toy 3D</a>
+        <a href="#stickers" class="zine-btn px-3 py-1.5 bg-[var(--panel)]">02 Stickers</a>
+        <a href="#cards" class="zine-btn px-3 py-1.5 bg-[var(--panel)]">03 Cards</a>
+        <a href="#beatpad" class="zine-btn px-3 py-1.5 bg-[var(--panel)]">04 Beat Pad</a>
+        <a href="#slots" class="zine-btn px-3 py-1.5 bg-[var(--panel)]">05 Slots</a>
+      </div>
+
+      <!-- Live 1-Click Palette Switcher (ACID / MANGA / SODA) -->
+      <div class="flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase">
+        <button type="button" data-pal="acid" class="pal-btn zine-btn px-2.5 py-1.5 bg-[#F5FF3B] text-[#0A0A0A]">Acid</button>
+        <button type="button" data-pal="manga" class="pal-btn zine-btn px-2.5 py-1.5 bg-[#FFFFFF] text-[#0A0A0A]">Manga</button>
+        <button type="button" data-pal="soda" class="pal-btn zine-btn px-2.5 py-1.5 bg-[#7CFFB2] text-[#110B1C]">Soda</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 overflow-x-hidden">
+
+    <!-- =================================================================
+         1. HERO — Stacked Typography, Hazard Marquees & 3D Cel-Shaded Toy Stage
+         ================================================================= -->
+    <section id="hero" class="relative pt-10 sm:pt-14 pb-12 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Massive Stacked Chunky Headline -->
+        <div class="lg:col-span-6 space-y-5 relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[var(--accent-3)] border-[3px] border-[var(--ink)] font-mono text-xs font-extrabold uppercase -rotate-1" style="box-shadow: 4px 4px 0px var(--ink);">
+            <span>★</span>
+            <span>ISSUE #07 · 120FPS POP ENGINE</span>
+          </div>
+
+          <h1 class="font-display uppercase leading-[0.9] tracking-tight" style="font-size: clamp(3.4rem, 9vw, 6.8rem);">
+            <span class="block text-[var(--accent-1)] text-stroke-heavy -rotate-2 origin-left">AN</span>
+            <span class="block text-[var(--panel)] text-stroke-heavy rotate-1 origin-left">ARCADE</span>
+          </h1>
+
+          <p class="zine-card p-4 text-sm sm:text-base font-bold leading-snug max-w-lg -rotate-1">
+            NO glassmorphism. NO boring dark luxury. Pure Japanese Neo-Brutalist pop-art, bouncy street zine energy, and live 3D cel-shaded toys you can spin forever!
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#stickers" class="zine-btn px-6 py-3.5 bg-[var(--accent-1)] text-white font-display text-sm uppercase tracking-wider">
+              Slam Stickers!
+            </a>
+            <a href="#beatpad" class="zine-btn px-6 py-3.5 bg-[var(--accent-3)] text-[var(--ink)] font-display text-sm uppercase tracking-wider">
+              Drop a Beat ♪
+            </a>
+          </div>
+        </div>
+
+        <!-- Live 3D Cel-Shaded Floating Toy/Block Canvas -->
+        <div class="lg:col-span-6">
+          <div class="zine-card-lg p-3 sm:p-4 bg-[var(--panel)] rotate-1">
+            <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b-[3px] border-[var(--ink)] font-mono text-[11px] font-extrabold uppercase">
+              <span class="bg-[var(--accent-2)] text-white px-2 py-0.5 border-2 border-[var(--ink)]">3D TOY STAGE</span>
+              <span id="toy-fps">60 FPS</span>
+            </div>
+            <div id="toy-box" class="relative w-full h-[300px] sm:h-[400px] border-[3px] border-[var(--ink)] overflow-hidden cursor-grab active:cursor-grabbing" style="background: var(--bg); touch-action: pan-y;">
+              <canvas id="toy-canvas" class="w-full h-full block"></canvas>
+              <div class="pointer-events-none absolute bottom-2 left-2 right-2 flex justify-between font-mono text-[10px] font-extrabold uppercase">
+                <span class="bg-[var(--panel)] border-2 border-[var(--ink)] px-2 py-0.5">DRAG TO SPIN 3D!</span>
+                <span id="toy-angle" class="bg-[var(--accent-3)] border-2 border-[var(--ink)] px-2 py-0.5">000°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagonal Scrolling Hazard-Tape Marquee Ribbons -->
+      <div class="mt-12 space-y-3">
+        <div class="hazard-ribbon bg-[var(--ink)] text-[var(--bg)] -rotate-2">
+          <div class="marquee-track font-display text-lg sm:text-2xl uppercase">
+            <span>★ AN ARCADE</span><span>POW!</span><span>120FPS MOTION</span><span>ZAP!</span>
+            <span>AN STREET ZINE</span><span>BOOM!</span><span>NEO-BRUTALIST</span><span>★ AN</span>
+            <span>★ AN ARCADE</span><span>POW!</span><span>120FPS MOTION</span><span>ZAP!</span>
+            <span>AN STREET ZINE</span><span>BOOM!</span><span>NEO-BRUTALIST</span><span>★ AN</span>
+          </div>
+        </div>
+        <div class="hazard-ribbon bg-[var(--accent-1)] text-white rotate-1">
+          <div class="marquee-track rev font-mono font-extrabold text-sm sm:text-lg uppercase tracking-widest">
+            <span>/// SLAM STICKERS</span><span>/// FLIP 3D CARDS</span><span>/// DROP BEATS</span><span>/// SPIN SLOTS</span><span>/// AN // AN // AN</span>
+            <span>/// SLAM STICKERS</span><span>/// FLIP 3D CARDS</span><span>/// DROP BEATS</span><span>/// SPIN SLOTS</span><span>/// AN // AN // AN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. INTERACTIVE "STICKER SLAM" CANVAS BOARD
+         ================================================================= -->
+    <section id="stickers" class="py-16 px-4 sm:px-6 pop-reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block bg-[var(--accent-2)] text-white font-mono text-xs font-extrabold uppercase px-2.5 py-1 border-[3px] border-[var(--ink)] -rotate-1">02 // INTERACTIVE WALL</span>
+            <h2 class="font-display text-3xl sm:text-5xl uppercase mt-2">Sticker Slam Board</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="confetti-btn" type="button" class="zine-btn px-4 py-2 bg-[var(--accent-3)] font-mono text-xs font-extrabold uppercase">
+              Burst Confetti!
+            </button>
+            <button id="clear-stickers-btn" type="button" class="zine-btn px-4 py-2 bg-[var(--panel)] font-mono text-xs font-extrabold uppercase">
+              Clear Wall
+            </button>
+          </div>
+        </div>
+
+        <div id="sticker-wall" class="relative zine-card-lg w-full h-[360px] sm:h-[430px] overflow-hidden cursor-crosshair select-none" style="background-color: var(--panel); background-image: radial-gradient(var(--dot-color) 2px, transparent 2px); background-size: 20px 20px;">
+          <!-- Confetti 3D Tumbling Canvas -->
+          <canvas id="confetti-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+          <!-- Empty State Hint -->
+          <div id="sticker-hint" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="zine-card px-6 py-3 bg-[var(--bg)] font-display text-lg sm:text-2xl uppercase -rotate-2">
+              Tap Anywhere to Slam!
+            </div>
+          </div>
+          <!-- Stickers injected dynamically here -->
+          <div id="sticker-layer" class="absolute inset-0 z-10 pointer-events-none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. 3D TRADING CARD FLIP DECK
+         ================================================================= -->
+    <section id="cards" class="py-16 px-4 sm:px-6 pop-reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-8">
+          <span class="inline-block bg-[var(--accent-1)] text-white font-mono text-xs font-extrabold uppercase px-2.5 py-1 border-[3px] border-[var(--ink)] rotate-1">03 // COLLECTOR DECK</span>
+          <h2 class="font-display text-3xl sm:text-5xl uppercase mt-2">3D Trading Cards</h2>
+          <p class="font-bold text-sm sm:text-base mt-1">Click or tap any card to flip 180° in true 3D perspective!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="cards-grid">
+          <!-- Cards populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. TACTILE 4-TRACK BEAT PAD & 3D ISOMETRIC EQUALIZER
+         ================================================================= -->
+    <section id="beatpad" class="py-16 px-4 sm:px-6 pop-reveal">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block bg-[var(--accent-3)] text-[var(--ink)] font-mono text-xs font-extrabold uppercase px-2.5 py-1 border-[3px] border-[var(--ink)] -rotate-1">04 // WEB AUDIO SYNTH</span>
+            <h2 class="font-display text-3xl sm:text-5xl uppercase mt-2">Beat Pad &amp; 3D EQ</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="play-beat-btn" type="button" class="zine-btn px-6 py-3 bg-[var(--accent-1)] text-white font-display text-sm uppercase">
+              ▶ Play Beat
+            </button>
+            <div class="zine-card px-4 py-2 flex items-center gap-3 font-mono text-xs font-extrabold">
+              <span>BPM</span>
+              <input id="bpm-slider" type="range" min="80" max="170" step="2" value="124" class="w-24 accent-[#0A0A0A]" />
+              <span id="bpm-val">124</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- 4-Track Sequencer Grid -->
+          <div class="lg:col-span-7 zine-card-lg p-4 sm:p-6 overflow-x-auto">
+            <div id="sequencer-grid" class="min-w-[460px] space-y-3">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Live 3D Isometric Bar Equalizer Canvas -->
+          <div class="lg:col-span-5 zine-card-lg p-4 flex flex-col">
+            <div class="flex justify-between font-mono text-[11px] font-extrabold uppercase border-b-[3px] border-[var(--ink)] pb-2 mb-3">
+              <span>3D Isometric EQ</span>
+              <span id="eq-status" class="bg-[var(--bg)] border-2 border-[var(--ink)] px-2">IDLE</span>
+            </div>
+            <div class="flex-1 min-h-[220px] border-[3px] border-[var(--ink)] bg-[var(--bg)] relative overflow-hidden">
+              <canvas id="eq-canvas" class="w-full h-full block"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. KINETIC SLOT-MACHINE IDEA GENERATOR
+         ================================================================= -->
+    <section id="slots" class="py-16 px-4 sm:px-6 pop-reveal">
+      <div class="max-w-4xl mx-auto zine-card-lg p-6 sm:p-10 text-center bg-[var(--panel)]">
+        <span class="inline-block bg-[var(--bg)] font-mono text-xs font-extrabold uppercase px-3 py-1 border-[3px] border-[var(--ink)] -rotate-1 mb-3">
+          05 // CHAOS GENERATOR
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl uppercase mb-6">Spin an AN Idea!</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div class="reel-window">
+            <div id="reel-0" class="reel-strip font-display text-xl sm:text-2xl uppercase text-[var(--accent-1)]"></div>
+          </div>
+          <div class="reel-window">
+            <div id="reel-1" class="reel-strip font-display text-xl sm:text-2xl uppercase text-[var(--accent-2)]"></div>
+          </div>
+          <div class="reel-window">
+            <div id="reel-2" class="reel-strip font-display text-xl sm:text-2xl uppercase text-[var(--ink)]"></div>
+          </div>
+        </div>
+
+        <button id="spin-btn" type="button" class="zine-btn px-10 py-4 bg-[var(--accent-1)] text-white font-display text-lg sm:text-xl uppercase tracking-wider">
+          PULL LEVER ↻
+        </button>
+
+        <div id="slot-result" class="mt-6 font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+          PRESS LEVER TO ROLL COMBO!
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       LOUD REPEATING "AN // AN // AN" BRUTALIST FOOTER BANNER
+       ================================================================= -->
+  <footer class="mt-12 border-t-[4px] border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)] overflow-hidden">
+    <div class="py-6 border-b-[3px] border-[var(--bg)]/20 overflow-hidden">
+      <div class="marquee-track font-display text-4xl sm:text-7xl uppercase tracking-wider">
+        <span>AN // AN // AN // AN //</span>
+        <span class="text-[var(--accent-1)]">AN ARCADE //</span>
+        <span>AN // AN // AN // AN //</span>
+        <span class="text-[var(--accent-3)]">AN ARCADE //</span>
+        <span>AN // AN // AN // AN //</span>
+        <span class="text-[var(--accent-1)]">AN ARCADE //</span>
+        <span>AN // AN // AN // AN //</span>
+        <span class="text-[var(--accent-3)]">AN ARCADE //</span>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs font-bold uppercase">
+      <span>© 2026 AN ARCADE</span>
+      <span>Japanese Neo-Brutalist Pop Zine · GitHub Pages</span>
+      <a href="#hero" class="underline hover:text-[var(--accent-3)]">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       CONTINUOUS 120FPS-SMOOTH MOMENTUM & AUDIO ENGINE
+       ================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------
+         1. PALETTE SWITCHER (ACID / MANGA / SODA) & SCROLL BAR
+         --------------------------------------------------------------- */
+      document.querySelectorAll('.pal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pal = btn.dataset.pal;
+          document.documentElement.setAttribute('data-palette', pal);
+        });
+      });
+
+      const progressBar = document.getElementById('zine-progress');
+      window.addEventListener('scroll', () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressBar.style.width = `${(window.scrollY / max) * 100}%`;
+      }, { passive: true });
+
+      const revealIO = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            revealIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.pop-reveal').forEach(el => revealIO.observe(el));
+
+      /* ---------------------------------------------------------------
+         2. LIVE 3D CEL-SHADED TOY / BLOCK STAGE (Continuous Momentum)
+         --------------------------------------------------------------- */
+      const toyBox = document.getElementById('toy-box');
+      const toyCanvas = document.getElementById('toy-canvas');
+      const tCtx = toyCanvas.getContext('2d');
+      const toyFps = document.getElementById('toy-fps');
+      const toyAngleEl = document.getElementById('toy-angle');
+
+      let tw = 0, th = 0;
+      let rotX = 0.45, rotY = 0.5, velX = 0, velY = 0;
+      let isDrag = false, lastX = 0, lastY = 0;
+
+      function resizeToy() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        tw = toyBox.clientWidth || 500;
+        th = toyBox.clientHeight || 360;
+        toyCanvas.width = tw * dpr;
+        toyCanvas.height = th * dpr;
+        tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeToy();
+      window.addEventListener('resize', resizeToy, { passive: true });
+
+      toyBox.addEventListener('pointerdown', (e) => {
+        isDrag = true; lastX = e.clientX; lastY = e.clientY;
+      }, { passive: true });
+      window.addEventListener('pointerup', () => { isDrag = false; }, { passive: true });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDrag) return;
+        velY += (e.clientX - lastX) * 0.0028;
+        velX += (e.clientY - lastY) * 0.0028;
+        lastX = e.clientX; lastY = e.clientY;
+      }, { passive: true });
+
+      function proj3D(x, y, z, rx, ry, cx, cy, scale) {
+        const cosy = Math.cos(ry), siny = Math.sin(ry);
+        const x1 = x * cosy - z * siny;
+        const z1 = x * siny + z * cosy;
+        const cosx = Math.cos(rx), sinx = Math.sin(rx);
+        const y2 = y * cosx - z1 * sinx;
+        const z2 = y * sinx + z1 * cosx;
+        const p = 3.8 / (3.8 + z2 + 1.5);
+        return { px: cx + x1 * scale * p, py: cy + y2 * scale * p, z: z2 };
+      }
+
+      const cubeV = [
+        [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+        [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+      ];
+      const cubeF = [
+        [0,1,2,3],[4,5,6,7],[0,1,5,4],
+        [2,3,7,6],[0,3,7,4],[1,2,6,5]
+      ];
+
+      function drawCelCube(ox, oy, oz, size, rx, ry, colorA, colorB) {
+        const scale = Math.min(tw, th) * 0.25;
+        const pts = cubeV.map(v => proj3D(v[0] * size + ox, v[1] * size + oy, v[2] * size + oz, rx, ry, tw * 0.5, th * 0.5, scale));
+        const faces = cubeF.map((f, idx) => {
+          const avgZ = f.reduce((sum, i) => sum + pts[i].z, 0) / 4;
+          return { f, avgZ, col: idx % 2 === 0 ? colorA : colorB };
+        }).sort((a, b) => b.avgZ - a.avgZ);
+
+        faces.forEach(item => {
+          tCtx.beginPath();
+          item.f.forEach((vi, k) => k === 0 ? tCtx.moveTo(pts[vi].px, pts[vi].py) : tCtx.lineTo(pts[vi].px, pts[vi].py));
+          tCtx.closePath();
+          tCtx.fillStyle = item.col;
+          tCtx.fill();
+          tCtx.lineWidth = 3.2;
+          tCtx.strokeStyle = '#0A0A0A';
+          tCtx.stroke();
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         3. INTERACTIVE "STICKER SLAM" BOARD & CONFETTI BURST
+         --------------------------------------------------------------- */
+      const stickerWall = document.getElementById('sticker-wall');
+      const stickerLayer = document.getElementById('sticker-layer');
+      const stickerHint = document.getElementById('sticker-hint');
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let cw = 0, ch = 0;
+      const confetti = [];
+
+      function resizeConfetti() {
+        cw = stickerWall.clientWidth || 600;
+        ch = stickerWall.clientHeight || 380;
+        confettiCanvas.width = cw;
+        confettiCanvas.height = ch;
+      }
+      resizeConfetti();
+      window.addEventListener('resize', resizeConfetti, { passive: true });
+
+      const stickers = [
+        { text: 'AN!', bg: 'var(--accent-1)', fg: '#FFF' },
+        { text: 'POW!', bg: 'var(--accent-3)', fg: '#0A0A0A' },
+        { text: '120FPS', bg: 'var(--bg)', fg: '#0A0A0A' },
+        { text: 'ZAP!', bg: 'var(--accent-2)', fg: '#FFF' },
+        { text: 'FIRE', bg: '#FF5D00', fg: '#FFF' },
+        { text: '★ BOOM', bg: '#FFFDF5', fg: '#0A0A0A' },
+        { text: '⚡ AN', bg: 'var(--accent-3)', fg: '#0A0A0A' }
+      ];
+
+      stickerWall.addEventListener('pointerdown', (e) => {
+        if (stickerHint) stickerHint.style.display = 'none';
+        const rect = stickerWall.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const s = stickers[Math.floor(Math.random() * stickers.length)];
+        const rot = Math.round((Math.random() - 0.5) * 36);
+
+        const el = document.createElement('div');
+        el.className = 'slammed-sticker font-display text-lg sm:text-2xl px-4 py-2 border-[3px] border-[#0A0A0A] uppercase whitespace-nowrap';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.background = s.bg;
+        el.style.color = s.fg;
+        el.style.boxShadow = '4px 4px 0px #0A0A0A';
+        el.style.setProperty('--rot', `${rot}deg`);
+        el.textContent = s.text;
+        stickerLayer.appendChild(el);
+
+        // Micro screen shake
+        stickerWall.classList.remove('shake-now');
+        void stickerWall.offsetWidth;
+        stickerWall.classList.add('shake-now');
+      });
+
+      function spawnConfetti() {
+        const cols = ['#FF2A85', '#1E40FF', '#00F0FF', '#F5FF3B', '#FFFDF5'];
+        for (let i = 0; i < 65; i++) {
+          confetti.push({
+            x: cw * 0.5,
+            y: ch * 0.45,
+            vx: (Math.random() - 0.5) * 16,
+            vy: -Math.random() * 14 - 4,
+            size: Math.random() * 10 + 7,
+            rot: Math.random() * Math.PI,
+            vr: (Math.random() - 0.5) * 0.3,
+            color: cols[i % cols.length]
+          });
+        }
+      }
+
+      document.getElementById('confetti-btn').addEventListener('click', spawnConfetti);
+      document.getElementById('clear-stickers-btn').addEventListener('click', () => {
+        stickerLayer.innerHTML = '';
+        spawnConfetti();
+        if (stickerHint) stickerHint.style.display = 'flex';
+      });
+
+      /* ---------------------------------------------------------------
+         4. 3D TRADING CARD FLIP DECK
+         --------------------------------------------------------------- */
+      const cardData = [
+        { code: 'AN-01', name: 'TURBO', tag: 'SPEED', col: 'var(--accent-1)', stats: [95, 82, 88] },
+        { code: 'AN-02', name: 'HYPER', tag: 'POWER', col: 'var(--accent-2)', stats: [84, 98, 79] },
+        { code: 'AN-03', name: 'PIXEL', tag: 'CRAFT', col: 'var(--accent-3)', stats: [90, 76, 99] },
+        { code: 'AN-04', name: 'BLAST', tag: 'CHAOS', col: 'var(--bg)', stats: [92, 94, 86] }
+      ];
+      const cardsGrid = document.getElementById('cards-grid');
+      cardData.forEach(c => {
+        const scene = document.createElement('div');
+        scene.className = 'card-scene';
+        scene.innerHTML = `
+          <div class="card-flipper">
+            <!-- Front -->
+            <div class="card-face bg-[var(--panel)] p-5 flex flex-col justify-between">
+              <div class="holo-sheen"></div>
+              <div class="flex justify-between font-mono text-xs font-extrabold">
+                <span class="px-2 py-0.5 border-2 border-[var(--ink)]" style="background:${c.col}">${c.code}</span>
+                <span>${c.tag}</span>
+              </div>
+              <div class="my-auto py-8 border-[3px] border-[var(--ink)] flex items-center justify-center" style="background:${c.col}">
+                <span class="font-display text-5xl text-stroke-heavy text-white">AN</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-display text-2xl">${c.name}</span>
+                <span class="font-mono text-[10px] font-bold underline">FLIP ↻</span>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="card-face card-back bg-[var(--ink)] text-[var(--panel)] p-6 flex flex-col justify-between">
+              <div class="font-mono text-xs font-extrabold text-[var(--accent-3)]">${c.code} // STATS</div>
+              <div class="space-y-4 font-mono text-xs font-bold">
+                <div>
+                  <div class="flex justify-between mb-1"><span>SPEED</span><span>${c.stats[0]}</span></div>
+                  <div class="h-4 border-2 border-white p-0.5"><div class="h-full bg-[var(--accent-1)]" style="width:${c.stats[0]}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>POWER</span><span>${c.stats[1]}</span></div>
+                  <div class="h-4 border-2 border-white p-0.5"><div class="h-full bg-[var(--accent-3)]" style="width:${c.stats[1]}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1"><span>STYLE</span><span>${c.stats[2]}</span></div>
+                  <div class="h-4 border-2 border-white p-0.5"><div class="h-full bg-[var(--bg)]" style="width:${c.stats[2]}%"></div></div>
+                </div>
+              </div>
+              <div class="font-display text-sm text-center border-2 border-white py-1.5">AN ARCADE SERIES</div>
+            </div>
+          </div>
+        `;
+        scene.addEventListener('click', () => scene.classList.toggle('is-flipped'));
+        cardsGrid.appendChild(scene);
+      });
+
+      /* ---------------------------------------------------------------
+         5. 4-TRACK BEAT PAD (Web Audio API) & 3D ISOMETRIC EQUALIZER
+         --------------------------------------------------------------- */
+      const tracks = ['KICK', 'SNARE', 'HAT', 'SYNTH'];
+      const steps = 8;
+      const pattern = [
+        [1,0,0,0,1,0,1,0],
+        [0,0,1,0,0,0,1,0],
+        [1,1,1,1,1,1,1,1],
+        [1,0,0,1,0,1,0,0]
+      ];
+      const seqGrid = document.getElementById('sequencer-grid');
+      const padEls = [[], [], [], []];
+
+      tracks.forEach((name, r) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2';
+        const label = document.createElement('div');
+        label.className = 'w-16 font-mono text-xs font-extrabold uppercase shrink-0';
+        label.textContent = name;
+        row.appendChild(label);
+
+        for (let c = 0; c < steps; c++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pad-cell row-${r} flex-1 h-11 bg-[var(--panel)] font-mono text-[10px] font-bold ${pattern[r][c] ? 'active' : ''}`;
+          btn.textContent = c + 1;
+          btn.addEventListener('click', () => {
+            pattern[r][c] = pattern[r][c] ? 0 : 1;
+            btn.classList.toggle('active', Boolean(pattern[r][c]));
+          });
+          row.appendChild(btn);
+          padEls[r].push(btn);
+        }
+        seqGrid.appendChild(row);
+      });
+
+      let audioCtx = null;
+      let isPlaying = false;
+      let currentStep = 0;
+      let bpm = 124;
+      let beatTimer = null;
+      const eqHeights = [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2];
+
+      function triggerSound(row) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          if (row === 0) { // Kick
+            osc.frequency.setValueAtTime(140, now);
+            osc.frequency.exponentialRampToValueAtTime(40, now + 0.12);
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          } else if (row === 1) { // Snare
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, now);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          } else if (row === 2) { // Hat
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(880, now);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          } else { // Synth
+            osc.type = 'sawtooth';
+            const notes = [261.6, 329.6, 392.0, 440.0];
+            osc.frequency.setValueAtTime(notes[currentStep % notes.length], now);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          }
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } catch (_) {}
+      }
+
+      function stepTick() {
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < steps; c++) {
+            padEls[r][c].classList.toggle('is-now', c === currentStep);
+          }
+          if (pattern[r][currentStep]) {
+            triggerSound(r);
+            eqHeights[currentStep] = Math.min(1, eqHeights[currentStep] + 0.45);
+          }
+        }
+        currentStep = (currentStep + 1) % steps;
+      }
+
+      const playBtn = document.getElementById('play-beat-btn');
+      const eqStatus = document.getElementById('eq-status');
+      function restartTimer() {
+        clearInterval(beatTimer);
+        if (isPlaying) beatTimer = setInterval(stepTick, (60 / bpm / 2) * 1000);
+      }
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        playBtn.textContent = isPlaying ? '■ Stop Beat' : '▶ Play Beat';
+        eqStatus.textContent = isPlaying ? 'LIVE' : 'IDLE';
+        restartTimer();
+      });
+      document.getElementById('bpm-slider').addEventListener('input', (e) => {
+        bpm = Number(e.target.value);
+        document.getElementById('bpm-val').textContent = bpm;
+        if (isPlaying) restartTimer();
+      });
+
+      const eqCanvas = document.getElementById('eq-canvas');
+      const eCtx = eqCanvas.getContext('2d');
+      let ew = 0, eh = 0;
+      function resizeEQ() {
+        ew = eqCanvas.clientWidth || 320;
+        eh = eqCanvas.clientHeight || 220;
+        eqCanvas.width = ew;
+        eqCanvas.height = eh;
+      }
+      resizeEQ();
+      window.addEventListener('resize', resizeEQ, { passive: true });
+
+      /* ---------------------------------------------------------------
+         6. KINETIC SLOT-MACHINE IDEA GENERATOR
+         --------------------------------------------------------------- */
+      const reelWords = [
+        ['NEON', 'TURBO', 'HYPER', 'CYBER', 'MEGA', 'MANGA'],
+        ['SKATE', 'ARCADE', 'DRIFT', 'PIXEL', 'ROBOT', 'SYNTH'],
+        ['ENGINE', 'ZINE', 'STUDIO', 'QUEST', 'WORLD', 'LAB']
+      ];
+      const reelEls = [0, 1, 2].map(i => {
+        const el = document.getElementById(`reel-${i}`);
+        el.innerHTML = [...reelWords[i], ...reelWords[i]].map(w => `<div class="reel-item">${w}</div>`).join('');
+        return el;
+      });
+      document.getElementById('spin-btn').addEventListener('click', () => {
+        const picks = reelWords.map((words, i) => {
+          const idx = Math.floor(Math.random() * words.length);
+          reelEls[i].style.transform = `translateY(-${(idx + words.length) * 84}px)`;
+          return words[idx];
+        });
+        setTimeout(() => {
+          document.getElementById('slot-result').textContent = `★ COMBO: AN ${picks[0]} ${picks[1]} ${picks[2]}!`;
+        }, 720);
+      });
+
+      /* ---------------------------------------------------------------
+         7. MASTER CONTINUOUS 120FPS ANIMATION LOOP
+         --------------------------------------------------------------- */
+      let t = 0, lastNow = performance.now(), frames = 0, fpsTimer = 0;
+
+      function animate(now) {
+        const dt = Math.min((now - lastNow) / 1000, 0.05);
+        lastNow = now;
+        t += dt;
+
+        frames++; fpsTimer += dt;
+        if (fpsTimer >= 0.5) {
+          toyFps.textContent = `${Math.round(frames / fpsTimer)} FPS`;
+          frames = 0; fpsTimer = 0;
+        }
+
+        // 1. Render 3D Cel-Shaded Toy Stage (Continuous Momentum)
+        rotY += dt * 0.55 + velY;
+        rotX += Math.sin(t * 0.7) * dt * 0.22 + velX;
+        velX *= 0.92; velY *= 0.92;
+
+        const styles = getComputedStyle(document.documentElement);
+        const a1 = styles.getPropertyValue('--accent-1').trim();
+        const a2 = styles.getPropertyValue('--accent-2').trim();
+        const a3 = styles.getPropertyValue('--accent-3').trim();
+        const pn = styles.getPropertyValue('--panel').trim();
+
+        tCtx.clearRect(0, 0, tw, th);
+        drawCelCube(0, 0, 0, 1.15, rotX, rotY, a1, a3);
+        drawCelCube(-1.4, Math.sin(t * 2) * 0.3, -0.5, 0.45, -rotX, rotY * 1.4, a2, pn);
+        drawCelCube(1.4, Math.cos(t * 2) * 0.3, 0.4, 0.42, rotX * 1.5, -rotY, a3, a1);
+
+        const deg = Math.round(((rotY * 180 / Math.PI) % 360 + 360) % 360);
+        toyAngleEl.textContent = `${String(deg).padStart(3, '0')}°`;
+
+        // 2. Render Confetti Burst
+        cCtx.clearRect(0, 0, cw, ch);
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const p = confetti[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.42;
+          p.rot += p.vr;
+          if (p.y > ch + 30) { confetti.splice(i, 1); continue; }
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          cCtx.lineWidth = 2;
+          cCtx.strokeStyle = '#0A0A0A';
+          cCtx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          cCtx.restore();
+        }
+
+        // 3. Render 3D Isometric Bar Equalizer
+        eCtx.clearRect(0, 0, ew, eh);
+        const barW = Math.max(18, (ew - 60) / 10);
+        for (let i = 0; i < 8; i++) {
+          eqHeights[i] += (isPlaying ? (0.18 + Math.abs(Math.sin(t * 4 + i)) * 0.25) - eqHeights[i] : 0.14 - eqHeights[i]) * 0.14;
+          const h = eqHeights[i] * (eh * 0.72);
+          const x = 24 + i * (barW + 6);
+          const y = eh - 24 - h;
+          const col = i % 3 === 0 ? a1 : i % 3 === 1 ? a2 : a3;
+          // Front face
+          eCtx.fillStyle = col;
+          eCtx.fillRect(x, y, barW, h);
+          eCtx.lineWidth = 2.5;
+          eCtx.strokeStyle = '#0A0A0A';
+          eCtx.strokeRect(x, y, barW, h);
+          // Isometric top cap
+          eCtx.beginPath();
+          eCtx.moveTo(x, y);
+          eCtx.lineTo(x + 8, y - 8);
+          eCtx.lineTo(x + barW + 8, y - 8);
+          eCtx.lineTo(x + barW, y);
+          eCtx.closePath();
+          eCtx.fillStyle = pn;
+          eCtx.fill();
+          eCtx.stroke();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.onload = function () {
+        lastNow = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
